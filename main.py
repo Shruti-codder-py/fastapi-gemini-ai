@@ -113,3 +113,8 @@ def save_chat_to_db(request: QuestionRequest):
 def get_chat_history():
     saved_chats = list(chat_collection.find({}, {"_id": 0}))
     return {"total_chats": len(saved_chats), "chats": saved_chats}
+
+@app.delete("/history")
+def clear_chat_history():
+    chat_collection.delete_many({})
+    return {"status": "All saved chats deleted from MongoDB!"}
